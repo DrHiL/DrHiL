@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>README.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="lab-5-%E2%80%93-responsive-webpages">Lab 5 – Responsive Webpages</h1>
+<ol>
+<li>Reponsive Top Navigation
+<img src="image.png" alt="alt text"></li>
+<li>Layout
+<img src="image-2.png" alt="alt text"></li>
+<li>Image Gallery
+<img src="image-1.png" alt="alt text"></li>
+</ol>
+<h2 id="1-top-navigation">1. Top Navigation</h2>
+<h5 id="%22topnavcss%22">&quot;topnav.css&quot;</h5>
+<pre><code>:root {
+    --bg: #0f172a;        /* dark navy */
+    --fg: #e2e8f0;        /* light text */
+    --accent: #22c55e;    /* green */
+    --hover: #1f2937;     /* darker hover */
+    --focus: #93c5fd;     /* focus ring */
+}
+
+/* Reset/utility */
+* { box-sizing: border-box; }
+    body { 
+    margin: 0; 
+    font-family: system-ui, Arial, sans-serif; 
+    background: #fff; color: #111; 
+}
+
+/* NAVBAR */
+nav {
+    background: var(--bg);
+    color: var(--fg);
+    position: sticky; top: 0; z-index: 1000;
+}
+
+.nav-inner {
+    max-width: 1100px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+}
+
+.brand a {
+    color: var(--fg);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Menu list (desktop) */
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+}
+
+.menu a {
+    color: var(--fg);
+    text-decoration: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+}
+.menu a:hover { 
+    background: var(--hover); 
+}
+.menu a:focus-visible { 
+    outline: 3px solid var(--focus);
+    outline-offset: 2px; 
+}
+
+/* Mobile toggle */
+.toggle { 
+    display: none; /* checkbox hidden */ 
+}
+.toggle-label {
+    display: none;
+    cursor: pointer;
+    padding: 0.4rem;
+    border-radius: 6px;
+    border: 1px solid #334155;
+}
+.toggle-label:focus-visible { 
+    outline: 3px solid var(--focus); 
+    outline-offset: 2px; 
+}
+
+/* Responsive: stack menu on small screens */
+@media (max-width: 640px) {
+.nav-inner { 
+    flex-wrap: wrap; gap: 0.5rem; }
+.menu {
+    flex-direction: column;
+    width: 100%;
+    display: none; /* hidden by default */
+    background: var(--bg);
+    border-top: 1px solid #334155;
+    padding: 0.5rem 0;
+}
+/* Show hamburger button */
+.toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--fg);
+}
+/* If checkbox is checked, show menu */
+.toggle:checked + .toggle-label + ul.menu { 
+    display: flex; }
+}
+
+main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+</code></pre>
+<h5 id="%22topnavhtml%22">&quot;topnav.html&quot;</h5>
+<pre><code>&lt;!DOCTYPE html&gt;
+    &lt;html lang=&quot;en&quot;&gt;
+    &lt;head&gt;
+        &lt;meta charset=&quot;UTF-8&quot; /&gt;
+        &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+        &lt;title&gt;Responsive Top Navigation&lt;/title&gt;
+        &lt;link rel=&quot;stylesheet&quot; href=&quot;topnav.css&quot;&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;nav aria-label=&quot;Primary&quot;&gt;
+        &lt;div class=&quot;nav-inner&quot;&gt;
+        &lt;div class=&quot;brand&quot;&gt;&lt;a href=&quot;#&quot;&gt;WCT&lt;/a&gt;&lt;/div&gt;
+
+        &lt;!-- Mobile toggle (checkbox hack) --&gt;
+        &lt;input id=&quot;nav-toggle&quot; class=&quot;toggle&quot; type=&quot;checkbox&quot; aria-controls=&quot;primary-menu&quot; aria-expanded=&quot;false&quot; /&gt;
+        &lt;label for=&quot;nav-toggle&quot; class=&quot;toggle-label&quot; aria-label=&quot;Toggle navigation&quot;&gt;☰ &lt;span&gt;Menu&lt;/span&gt;&lt;/label&gt;
+
+        &lt;ul id=&quot;primary-menu&quot; class=&quot;menu&quot;&gt;
+            &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Course&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Labs&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Resources&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;h1&gt;Responsive Top Navigation&lt;/h1&gt;
+        &lt;p&gt;Resize the browser to see the menu collapse into a mobile toggle at ≤640px.&lt;/p&gt;
+    &lt;/main&gt;
+    &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2 id="2-page-layout">2. Page layout</h2>
+<h5 id="%22layoutcss%22">&quot;layout.css&quot;</h5>
+<pre><code>:root { 
+    --container: 1100px; 
+    --gap: 20px; 
+    --radius: 12px; 
+    --bg: #f8fafc; 
+    --card: #ffffff; 
+    --border: #e2e8f0; 
+    --accent: #2563eb; 
+}
+* { 
+    box-sizing: border-box; 
+}
+body { 
+    margin: 0; 
+    font-family: system-ui, Arial, sans-serif; 
+    background: var(--bg); 
+    color: #0f172a; 
+}
+.wrap { 
+    max-width: var(--container); 
+    margin: 0 auto; padding: 1rem;
+}
+header { 
+    background: var(--card); 
+    border: 1px solid var(--border); 
+    border-radius: var(--radius); 
+    padding: 1rem; 
+    margin: 1rem auto; 
+}
+.main { 
+    display: flex; 
+    gap: var(--gap); 
+    align-items: flex-start; 
+    margin: 1rem auto; 
+}
+article, aside { 
+    background: var(--card);
+    border: 1px solid var(--border); 
+    border-radius: var(--radius); 
+    padding: 1rem; box-shadow: 0 8px 20px rgba(0,0,0,0.04); 
+}
+article { 
+    flex: 1 1 65%; 
+    min-width: 0; 
+}
+aside { 
+    flex: 1 1 35%; 
+    max-width: 380px; 
+}
+footer { 
+    background: var(--card); 
+    border: 1px solid var(--border); 
+    border-radius: var(--radius); 
+    padding: 1rem; margin: 1rem auto; 
+    text-align: center; color: #334155; 
+}
+@media (max-width: 992px) { 
+    .main { flex-direction: column; } 
+    aside { max-width: none; } 
+}
+h1, h2 {
+    margin: 0.2rem 0 0.6rem; 
+}
+a { 
+    color: var(--accent); 
+}
+a:focus-visible { 
+    outline: 3px solid #93c5fd; 
+    outline-offset: 2px;
+}
+</code></pre>
+<h5 id="%22layouthtml%22">&quot;layout.html&quot;</h5>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+    &lt;head&gt;
+        &lt;meta charset=&quot;UTF-8&quot; /&gt;
+        &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+        &lt;title&gt;Flexbox Responsive Layout&lt;/title&gt;
+        &lt;link rel=&quot;stylesheet&quot; href=&quot;layout.css&quot;&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;div class=&quot;wrap&quot;&gt;
+        &lt;header role=&quot;banner&quot;&gt;
+        &lt;h1&gt;Flexbox Responsive Layout&lt;/h1&gt;
+        &lt;p&gt;This page demonstrates a two-column layout that stacks on tablets/phones.&lt;/p&gt;
+        &lt;/header&gt;
+
+        &lt;div class=&quot;main&quot; role=&quot;main&quot;&gt;
+        &lt;article aria-label=&quot;Main content&quot;&gt;
+            &lt;h2&gt;Article&lt;/h2&gt;
+            &lt;p&gt;
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam, nisi.
+            This column grows to occupy available space on larger screens.
+            &lt;/p&gt;
+            &lt;p&gt;
+            Try adding more paragraphs and observe how the layout adapts.
+            Use &lt;code&gt;flex-basis&lt;/code&gt;, &lt;code&gt;flex-grow&lt;/code&gt;, and &lt;code&gt;gap&lt;/code&gt; to control proportions and spacing.
+            &lt;/p&gt;
+        &lt;/article&gt;
+
+        &lt;aside aria-label=&quot;Sidebar&quot;&gt;
+            &lt;h2&gt;Sidebar&lt;/h2&gt;
+            &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Related link 1&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Related link 2&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Related link 3&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/aside&gt;
+        &lt;/div&gt;
+
+        &lt;footer role=&quot;contentinfo&quot;&gt;© 2025 Web &amp; Cloud Technology — Royal University of Phnom Penh&lt;/footer&gt;
+    &lt;/div&gt;
+    &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2 id="3-image-gallery">3. Image gallery</h2>
+<h5 id="%22gallerycss%22">&quot;gallery.css&quot;</h5>
+<pre><code>:root { 
+    --gap: 16px; 
+    --radius: 10px; 
+    --shadow: 0 8px 20px rgba(0,0,0,0.08); 
+}
+* { box-sizing: border-box; }
+body { 
+    margin: 0; 
+    font-family: system-ui, Arial, sans-serif; 
+}
+header, main { 
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 1rem; 
+}
+.gallery { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: var(--gap); 
+}
+.item { 
+    flex: 1 1 calc(25% - var(--gap)); 
+    min-width: 240px; 
+    border-radius: var(--radius);
+    overflow: hidden; 
+    box-shadow: var(--shadow); 
+    background: #fff; 
+}
+.item img { 
+    display: block; 
+    width: 100%; 
+    aspect-ratio: 4 / 3; 
+    object-fit: cover; 
+}
+.caption { 
+    padding: 0.5rem 0.75rem; 
+    font-size: 0.9rem; 
+    color: #334155; 
+}
+@media (max-width: 992px) { 
+    .item { flex-basis: calc(50% - var(--gap)); } 
+}
+@media (max-width: 576px) { 
+    .item { flex-basis: 100%; }
+}
+</code></pre>
+<h5 id="%22imagegullaryhtml%22">&quot;image_gullary.html&quot;</h5>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+    &lt;head&gt;
+        &lt;meta charset=&quot;UTF-8&quot; /&gt;
+        &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+        &lt;title&gt;Responsive Flexbox Image Gallery&lt;/title&gt;
+        &lt;link rel=&quot;stylesheet&quot; href=&quot;gallery.css&quot;&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Flexbox Image Gallery&lt;/h1&gt;
+        &lt;p&gt;Resizes to 4/2/1 layout across desktop/tablet/mobile.&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;section class=&quot;gallery&quot; aria-label=&quot;Image gallery&quot;&gt;
+        &lt;figure class=&quot;item&quot;&gt;
+            &lt;img src=&quot;https://www.w3schools.com/w3images/wedding.jpg&quot; alt=&quot;Wedding scene&quot; /&gt;
+            &lt;figcaption class=&quot;caption&quot;&gt;Wedding&lt;/figcaption&gt;
+        &lt;/figure&gt;
+
+        &lt;figure class=&quot;item&quot;&gt;
+            &lt;img src=&quot;https://www.w3schools.com/w3images/rocks.jpg&quot; alt=&quot;Rock formations by the sea&quot; /&gt;
+            &lt;figcaption class=&quot;caption&quot;&gt;Rocks&lt;/figcaption&gt;
+        &lt;/figure&gt;
+
+        &lt;figure class=&quot;item&quot;&gt;
+            &lt;img src=&quot;https://www.w3schools.com/w3images/underwater.jpg&quot; alt=&quot;Underwater coral reef&quot; /&gt;
+            &lt;figcaption class=&quot;caption&quot;&gt;Underwater&lt;/figcaption&gt;
+        &lt;/figure&gt;
+
+        &lt;figure class=&quot;item&quot;&gt;
+            &lt;img src=&quot;https://www.w3schools.com/w3images/ocean.jpg&quot; alt=&quot;Ocean waves&quot; /&gt;
+            &lt;figcaption class=&quot;caption&quot;&gt;Ocean&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+</body>
+</html>
